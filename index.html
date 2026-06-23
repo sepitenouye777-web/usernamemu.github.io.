@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pengumuman Kelulusan SD YPPGI DETA</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            #printArea, #printArea * {
+                visibility: visible;
+            }
+            #printArea {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+                background: white;
+                color: black;
+                padding: 20px;
+            }
+            .no-print {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-100 font-sans min-h-screen flex flex-col justify-between">
+
+    <!-- Header / Banner Sekolah -->
+    <header class="bg-blue-600 text-white text-center py-8 px-4 shadow-md no-print">
+        <h1 class="text-3xl font-bold md:text-4xl">SD YPPGI DETA</h1>
+        <p class="text-sm md:text-base mt-2 opacity-90">Pengumuman Kelulusan Siswa Kelas VI Tahun Ajaran 2024/2025</p>
+    </header>
+
+    <!-- Konten Utama -->
+    <main class="flex-grow flex items-center justify-center p-4 no-print">
+        <div class="bg-white p-6 rounded-xl shadow-lg w-full max-w-md text-center">
+            <h2 class="text-xl font-semibold text-gray-800 mb-4">Cek Status Kelulusan</h2>
+            <p class="text-gray-600 text-sm mb-6">Masukkan Nomor Induk Siswa Nasional (NISN) untuk melihat hasil.</p>
+            
+            <!-- Form Input -->
+            <div class="space-y-4">
+                <input type="text" id="nisnInput" placeholder="Contoh: 0123456789" 
+                    class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 text-center text-lg tracking-widest">
+                
+                <button onclick="cekKelulusan()" 
+                    class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-4 rounded-lg transition duration-200">
+                    Periksa Hasil
+                </button>
+            </div>
+
+            <!-- Area Hasil Singkat -->
+            <div id="hasilBox" class="mt-6 p-4 rounded-lg hidden">
+                <p id="namaSiswa" class="font-bold text-gray-800 text-lg"></p>
+                <p id="statusKelulusan" class="text-xl font-extrabold mt-2"></p>
+                <p id="pesanTambahan" class="text-sm text-gray-600 mt-2 mb-4"></p>
+                
+                <!-- Tombol Cetak (Hanya muncul jika ditemukan data valid) -->
+                <button id="btnCetak" onclick="window.print()" 
+                    class="hidden w-full bg-green-600 hover:bg-green-700 text-white font-semibold py-2 px-4 rounded-lg transition duration-200">
+                    🖨️ Cetak Surat Kelulusan
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <!-- AREA CETAK SURAT (Tersembunyi di Web, Muncul saat Print) -->
+    <div id="printArea" class="hidden media-print:block bg-white p-8 max-w-2xl mx-auto border-2 border-double border-gray-400 text-black">
+        <!-- Kop Surat -->
+        <div class="text-center border-b-4 border-black pb-4 mb-6">
+            <h1 class="text-2xl font-bold uppercase tracking-wider">PEMERINTAH KABUPATEN PANIAI </h1>
+            <h2 class="text-xl font-bold uppercase tracking-wide">DINAS PENDIDIKAN</h2>
+            <h3 class="text-2xl font-extrabold uppercase tracking-widest text-blue-900">SD YPPGI DETA</h3>
+            <p class="text-sm italic text-gray-600 mt-1">Jl. Raya Wedaumamo, Desa Deta, Distrik Aweida, Kode Pos 98732</p>
+        </div>
+
+        <!-- Judul Surat -->
+        <div class="text-center mb-6">
+            <h4 class="text-lg font-bold underline uppercase tracking-wide">SURAT KETERANGAN LULUS (SKL)</h4>
+            <p class="text-sm text-gray-700 mt-1">Nomor: 78/047/SKL-UN/SDYPPGI-DT/2025
+        </div>
+
+        <!-- Isi Surat -->
+        <div class="space-y-4 text-justify leading-relaxed">
+            <p>Yang bertanda tangan di bawah ini, Kepala Sekolah SD YPPGI DETA menerangkan bahwa:</p>
+            
+            <table class="w-full my-4 border-none text-left">
+                <tr class="h-8">
+                    <td class="w-32 font-semibold">Nama Siswa</td>
+                    <td class="w-4">:</td>
+                    <td id="printNama" class="font-bold uppercase">-</td>
+                </tr>
+                <tr class="h-8">
+                    <td class="font-semibold">NISN</td>
+                    <td>:</td>
+                    <td id="printNISN" class="font-mono">-</td>
+                </tr>
+                <tr class="h-8">
+                    <td class="font-semibold">Sekolah Asal</td>
+                    <td>:</td>
+                    <td>SD YPPGI DETA</td>
+                </tr>
+            </table>
+
+            <p>Berdasarkan Kriteria Kelulusan Peserta Didik yang diatur dalam kurikulum, rapat pleno Dewan Guru mengenai kelulusan siswa kelas VI tahun ajaran 2024/2025 pada tanggal 16 Juni 2025, yang bersangkutan dinyatakan:</p>
+            
+            <div class="text-center my-6">
+                <span id="printStatus" class="inline-block border-4 border-black px-10 py-3 text-2xl font-black uppercase tracking-widest">
+                    -
+                </span>
+            </div>
+
+            <p>Surat keterangan ini dibuat sebagai dokumen sementara yang dapat digunakan sebelum Surat Tanda Tamat Belajar (STTB) atau Ijazah asli diterbitkan oleh dinas terkait.</p>
+        </div>
+
+        <!-- Tanda Tangan -->
+        <div class="mt-12 flex justify-end">
+            <div class="text-center w-64">
+                <p>Deta, 18 Juni 2025</p>
+                <p class="mb-20">Kepala Sekolah SD YPPGI DETA,</p>
+                <p class="font-bold underline uppercase">MATIAS TENOUYE, S.Pak.</p>
+                <p class="text-sm text-gray-750">NIP. 196904031997031007</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white text-center py-4 text-xs opacity-75 no-print">
+        &copy; 2025 SD YPPGI DETA. Semua Hak Dilindungi.
+    </footer>
+
+    <!-- Logika JavaScript -->
+    <script>
+        const dataSiswa = {
+            "3127055919": { nama: "ALONIKA TENOUYE", status: "LULUS", pesan: "Selamat! Pertahankan prestasimu di jenjang SMP." },
+            "3074697027": { nama: "ANTONIA TENOUYE", status: "LULUS", pesan: "Selamat! Pertahankan prestasimu di jenjang SMP." },
+            "3137679799": { nama: "APETI TENOUYE", status: "LULUS", pesan: "Selamat! Pertahankan prestasimu di jenjang SMP." },
+            "3139937237": { nama: "APISON TENOUYE", status: "LULUS", pesan: "Selamat! Pertahankan prestasimu di jenjang SMP." },
+            "3123613213": { nama: "APSALOM TENOUYE", status: "LULUS", pesan: "Selamat! Pertahankan prestasimu di jenjang SMP." },
+            "3137282087": { nama: "AWIME ELSHADAI KADEPA", status: "LULUS", pesan: "Selamat! Pertahankan prestasimu di jenjang SMP." },
+            "3130923664": { nama: "AYONI GOBAI", status: "LULUS", pesan: "Selamat! Pertahankan prestasimu di jenjang SMP." },
+            "3136250500": { nama: "DAMIANCE TENOUYE", status: "LULUS", pesan: "Selamat! Pertahankan prestasimu di jenjang SMP." },
+            "3150932425": { nama: "ELIA NAWIPA", status: "LULUS", pesan: "Selamat! Pertahankan prestasimu di jenjang SMP." },
+            "3138940125": { nama: "HAM O. TENOUYE", status: "LULUS", pesan: "Selamat! Pertahankan prestasimu di jenjang SMP." },
+            "0077643074": { nama: "HENOK GOBAI", status: "LULUS", pesan: "Selamat! Pertahankan prestasimu di jenjang SMP." },
+            "3129097205": { nama: "ISAI TENOUYE", status: "LULUS", pesan: "Selamat! Semoga sukses di masa depan." },
+            "3120208077": { nama: "ISAK TENOUYE", status: "LULUS", pesan: "Selamat! Semoga sukses di masa depan." },
+            "3134799983": { nama: "JHON FREDI NAWIPA", status: "LULUS", pesan: "Selamat! Semoga sukses di masa depan." },
+            "0073496077": { nama: "MELIANUS BUNAI", status: "LULUS", pesan: "Selamat! Pertahankan prestasimu di jenjang SMP." },
+            "3124093685": { nama: "MELINCE TENOUYE", status: "LULUS", pesan: "Selamat! Pertahankan prestasimu di jenjang SMP." },
+            "3125881585": { nama: "OLIKE GOBAI", status: "LULUS", pesan: "Selamat! Pertahankan prestasimu di jenjang SMP." },
+            "3119948030": { nama: "ORPIS TENOUYE", status: "LULUS", pesan: "Selamat! Pertahankan prestasimu di jenjang SMP." },
+            "0084851956": { nama: "OSILA GOBAI", status: "LULUS", pesan: "Selamat! Pertahankan prestasimu di jenjang SMP." },
+            "0085111000": { nama: "PENIAS GOBAI", status: "LULUS", pesan: "Selamat! Pertahankan prestasimu di jenjang SMP." },
+            "3124715734": { nama: "SELPI TENOUYE", status: "LULUS", pesan: "Selamat! Semoga sukses di masa depan." },
+            "3131355157": { nama: "SELPINCE DEGEI", status: "LULUS", pesan: "Selamat! Semoga sukses di masa depan." },
+            "3125939854": { nama: "VIKTORIA NAWIPA", status: "LULUS", pesan: "Selamat! Pertahankan prestasimu di jenjang SMP." },
+            "3121235790": { nama: "WILSON T WAINE", status: "LULUS", pesan: "Selamat! Pertahankan prestasimu di jenjang SMP." },
+            "3136220168": { nama: "YAKOMINCE TENOUYE", status: "LULUS", pesan: "Selamat! Pertahankan prestasimu di jenjang SMP." },
+            "3139396749": { nama: "YOSUA C. TENOUYE", status: "LULUS", pesan: "Selamat! Pertahankan prestasimu di jenjang SMP." },
+            "3116418328": { nama: "YULIANUS TENOUYE", status: "LULUS", pesan: "Selamat! Pertahankan prestasimu di jenjang SMP." },
+            "3121695982": { nama: "YULITA TENOUYE", status: "LULUS", pesan: "Selamat! Pertahankan prestasimu di jenjang SMP." },
+            "3134351157": { nama: "AGUSTINUS NAWIPA", status: "LULUS", pesan: "Selamat! Pertahankan prestasimu di jenjang SMP." },
+            "3091782877": { nama: "ANDENI TENOUYE", status: "LULUS", pesan: "Selamat! Pertahankan prestasimu di jenjang SMP." },
+            "3134059193": { nama: "LINA PEKEI", status: "LULUS", pesan: "Selamat! Semoga sukses di masa depan." },
+            "3122341162": { nama: "DELPIN TENOUYE", status: "LULUS", pesan: "Selamat! Semoga sukses di masa depan." },
+            "3097832459": { nama: "JARINCE TENOUYE", status: "LULUS", pesan: "Selamat! Semoga sukses di masa depan." },
+            "0051403330": { nama: "JHON YUMAI", status: "LULUS", pesan: "Selamat! Semoga sukses di masa depan." },
+            "3146047113": { nama: "LINUS TENOUYE", status: "LULUS", pesan: "Selamat! Pertahankan prestasimu di jenjang SMP." },
+            "3056052467": { nama: "MARGARETA TENOUYE", status: "LULUS", pesan: "Selamat! Pertahankan prestasimu di jenjang SMP." },
+            "0051889436": { nama: "MARTINA TENOUYE", status: "LULUS", pesan: "Selamat! Pertahankan prestasimu di jenjang SMP." },
+            "0068248342": { nama: "MENI YUMAI", status: "LULUS", pesan: "Selamat! Pertahankan prestasimu di jenjang SMP." },
+            "3132690868": { nama: "MERPINCE YOGI", status: "LULUS", pesan: "Selamat! Pertahankan prestasimu di jenjang SMP." },
+            "0105274882": { nama: "MINGGUS PAKAGE", status: "LULUS", pesan: "Selamat! Pertahankan prestasimu di jenjang SMP." },
+            "3102312462": { nama: "OPINCE MOTE", status: "LULUS", pesan: "Selamat! Pertahankan prestasimu di jenjang SMP." },
+            "3133267202": { nama: "PENIAS YOGI", status: "LULUS", pesan: "Selamat! Pertahankan prestasimu di jenjang SMP." },
+            "0053810469": { nama: "SEKILA YEIMO", status: "LULUS", pesan: "Selamat! Pertahankan prestasimu di jenjang SMP." },
+            "3137664855": { nama: "YAMBRES GOBAI", status: "LULUS", pesan: "Selamat! Semoga sukses di masa depan." },
+            "3138175238": { nama: "YEHUDA TENOUYE", status: "LULUS", pesan: "Selamat! Semoga sukses di masa depan." },
+            "3134261905": { nama: "YOSIAS YEIMO", status: "LULUS", pesan: "Selamat! Semoga sukses di masa depan." },
+            "0106122393": { nama: "YULIACE NAWIPA", status: "LULUS", pesan: "Selamat! Semoga sukses di masa depan." },
+            "0065548672": { nama: "YULIANUS KAYAME", status: "LULUS", pesan: "Selamat! Pertahankan prestasimu di jenjang SMP." },
+            "3154702234": { nama: "YUNUS TENOUYE", status: "LULUS", pesan: "Selamat! Pertahankan prestasimu di jenjang SMP." },
+            "0063670626": { nama: "MARKUS GOBAI", status: "DITUNDA", pesan: "Silakan hubungi wali kelasmu untuk info lebih lanjut." }
+        };
+
+        function cekKelulusan() {
+            const input = document.getElementById("nisnInput").value.trim();
+            const hasilBox = document.getElementById("hasilBox");
+            const namaSiswa = document.getElementById("namaSiswa");
+            const statusKelulusan = document.getElementById("statusKelulusan");
+            const pesanTambahan = document.getElementById("pesanTambahan");
+            const btnCetak = document.getElementById("btnCetak");
+            const printArea = document.getElementById("printArea");
+
+            if (input === "") {
+                alert("Silakan masukkan NISN terlebih dahulu!");
+                return;
+            }
+
+            if (dataSiswa[input]) {
+                const siswa = dataSiswa[input];
+                
+                // Tampilkan box hasil di web
+                hasilBox.classList.remove("hidden");
+                namaSiswa.innerText = siswa.nama;
+                statusKelulusan.innerText = siswa.status;
+                pesanTambahan.innerText = siswa.pesan;
+
+                // Set isi Surat Kelulusan (Print Area)
+                document.getElementById("printNama").innerText = siswa.nama;
+                document.getElementById("printNISN").innerText = input;
+                document.getElementById("printStatus").innerText = siswa.status;
+
+                // Tampilkan atau sembunyikan tombol cetak & area cetak berdasarkan status kevalidan data
+                if (siswa.status === "LULUS") {
+                    hasilBox.className = "mt-6 p-4 rounded-lg bg-green-100 border border-green-400";
+                    statusKelulusan.className = "text-xl font-extrabold mt-2 text-green-700";
+                    btnCetak.classList.remove("hidden");
+                    printArea.classList.remove("hidden");
+                } else {
+                    hasilBox.className = "mt-6 p-4 rounded-lg bg-yellow-100 border border-yellow-400";
+                    statusKelulusan.className = "text-xl font-extrabold mt-2 text-yellow-700";
+                    btnCetak.classList.add("hidden"); // Tidak memunculkan cetak surat jika ditunda
+                    printArea.classList.add("hidden");
+                }
+            } else {
+                hasilBox.classList.remove("hidden");
+                hasilBox.className = "mt-6 p-4 rounded-lg bg-red-100 border border-red-400";
+                namaSiswa.innerText = "Data Tidak Ditemukan";
+                statusKelulusan.innerText = "-";
+                statusKelulusan.className = "text-xl font-extrabold mt-2 text-red-700";
+                pesanTambahan.innerText = "Periksa kembali NISN atau hubungi pihak sekolah.";
+                btnCetak.classList.add("hidden");
+                printArea.classList.add("hidden");
+            }
+        }
+    </script>
+</body>
+</html>
